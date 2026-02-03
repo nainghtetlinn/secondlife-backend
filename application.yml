@@ -1,0 +1,4 @@
+secondlife-backend:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiresIn: '30d'

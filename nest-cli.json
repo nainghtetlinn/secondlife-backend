@@ -1,0 +1,23 @@
+{
+    "$schema": "https://json.schemastore.org/nest-cli",
+    "collection": "@nestjs/schematics",
+    "sourceRoot": "apps/secondlife-backend/src",
+    "compilerOptions": {
+        "deleteOutDir": true,
+        "webpack": true,
+        "tsConfigPath": "apps/secondlife-backend/tsconfig.app.json"
+    },
+    "monorepo": true,
+    "root": "apps/secondlife-backend",
+    "projects": {
+        "secondlife-backend": {
+            "type": "application",
+            "root": "apps/secondlife-backend",
+            "entryFile": "main",
+            "sourceRoot": "apps/secondlife-backend/src",
+            "compilerOptions": {
+                "tsConfigPath": "apps/secondlife-backend/tsconfig.app.json"
+            }
+        }
+    }
+}
