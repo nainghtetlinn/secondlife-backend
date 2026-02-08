@@ -1,22 +1,34 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import {
+  Body,
+  ClassSerializerInterceptor,
+  Controller,
+  Post,
+  UseGuards,
+  UseInterceptors,
+} from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
+import { AuthenticatedUser } from '../../common/decorators';
 import { type ControllerResult } from '../../common/types';
+import { User } from '../users/entities/user.entity';
 import { AuthService } from './auth.service';
-import { LoginRequestDto } from './dto/login-request.dto';
 import { RegisterRequestDto } from './dto/register-request.dto';
 
 @Controller('auth')
+@UseInterceptors(ClassSerializerInterceptor)
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @Post('/register')
-  register(
-    @Body() registerRequestDto: RegisterRequestDto,
-  ): ControllerResult<string> {
-    return this.authService.register(registerRequestDto);
+  @UseGuards(AuthGuard('local'))
+  @Post('/login')
+  login(@AuthenticatedUser() user: User): ControllerResult<User> {
+    return { data: user, message: 'Logged in successfully' };
   }
 
-  @Post('/login')
-  login(@Body() loginRequestDto: LoginRequestDto): ControllerResult<string> {
-    return this.authService.login(loginRequestDto);
+  @Post('/register')
+  async register(
+    @Body() registerRequestDto: RegisterRequestDto,
+  ): Promise<ControllerResult<User>> {
+    const user = await this.authService.register(registerRequestDto);
+    return { data: user, message: 'Registered successfully' };
   }
 }
