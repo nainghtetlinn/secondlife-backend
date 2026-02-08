@@ -14,4 +14,8 @@ export class User {
   @Column()
   @Exclude()
   password!: string;
+
+  constructor(partial: Partial<User>) {
+    Object.assign(this, partial);
+  }
 }

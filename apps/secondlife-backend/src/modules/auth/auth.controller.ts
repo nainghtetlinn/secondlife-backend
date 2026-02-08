@@ -2,6 +2,7 @@ import {
   Body,
   ClassSerializerInterceptor,
   Controller,
+  Get,
   Post,
   UseGuards,
   UseInterceptors,
@@ -11,6 +12,7 @@ import { AuthenticatedUser } from '../../common/decorators';
 import { type ControllerResult } from '../../common/types';
 import { User } from '../users/entities/user.entity';
 import { AuthService } from './auth.service';
+import { AuthenticatedResponseDto } from './dto/authenticated-response.dto';
 import { RegisterRequestDto } from './dto/register-request.dto';
 
 @Controller('auth')
@@ -20,15 +22,22 @@ export class AuthController {
 
   @UseGuards(AuthGuard('local'))
   @Post('/login')
-  login(@AuthenticatedUser() user: User): ControllerResult<User> {
-    return { data: user, message: 'Logged in successfully' };
+  login(
+    @AuthenticatedUser() user: User,
+  ): ControllerResult<AuthenticatedResponseDto> {
+    return this.authService.login(user);
   }
 
   @Post('/register')
   async register(
     @Body() registerRequestDto: RegisterRequestDto,
-  ): Promise<ControllerResult<User>> {
-    const user = await this.authService.register(registerRequestDto);
-    return { data: user, message: 'Registered successfully' };
+  ): Promise<ControllerResult<AuthenticatedResponseDto>> {
+    return this.authService.register(registerRequestDto);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Get('/me')
+  getMe(@AuthenticatedUser() user: User): ControllerResult<User> {
+    return user;
   }
 }
