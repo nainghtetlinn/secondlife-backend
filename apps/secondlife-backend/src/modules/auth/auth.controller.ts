@@ -7,10 +7,10 @@ import {
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
-import { AuthenticatedUser } from '../../common/decorators';
 import { type ControllerResult } from '../../common/types';
 import { User } from '../users/entities/user.entity';
 import { AuthService } from './auth.service';
+import { AuthenticatedUser } from './decorators/authenticated-user.decorator';
 import { Public } from './decorators/public.decorator';
 import { AuthenticatedResponseDto } from './dto/authenticated-response.dto';
 import { RegisterRequestDto } from './dto/register-request.dto';
