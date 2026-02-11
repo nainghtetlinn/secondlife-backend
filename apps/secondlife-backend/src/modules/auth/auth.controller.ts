@@ -15,6 +15,7 @@ import { Public } from './decorators/public.decorator';
 import { AuthenticatedResponseDto } from './dto/authenticated-response.dto';
 import { RegisterRequestDto } from './dto/register-request.dto';
 import { LocalGuard } from './guards/local.guard';
+import { type JwtPayload } from './types/jwt-payload.type';
 
 @Controller('auth')
 @UseInterceptors(ClassSerializerInterceptor)
@@ -39,7 +40,10 @@ export class AuthController {
   }
 
   @Get('/me')
-  getMe(@AuthenticatedUser() user: User): ControllerResult<User> {
-    return user;
+  getMe(@AuthenticatedUser() user: JwtPayload): ControllerResult<User> {
+    return new User({
+      id: user.sub,
+      email: user.email,
+    });
   }
 }
