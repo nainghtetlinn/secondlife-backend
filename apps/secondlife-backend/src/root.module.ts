@@ -7,6 +7,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { JwtGuard } from './modules/auth/guards/jwt.guard';
 import { User } from './modules/users/entities/user.entity';
 import { UsersModule } from './modules/users/users.module';
+import { ProfilesModule } from './modules/profiles/profiles.module';
 
 @Module({
   imports: [
@@ -21,12 +22,15 @@ import { UsersModule } from './modules/users/users.module';
         database: dbConfig.database,
         entities: [User],
         synchronize: appConfig.env === 'development',
+        logging: appConfig.env === 'development',
+        logger: 'formatted-console',
       }),
     }),
     ConfigifyModule.forRootAsync(),
     ////////////
     AuthModule,
     UsersModule,
+    ProfilesModule,
   ],
   providers: [
     {
