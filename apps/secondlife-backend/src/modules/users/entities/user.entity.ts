@@ -3,9 +3,12 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  JoinColumn,
+  OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Profile } from '../../profiles/entities/profile.entity';
 
 @Entity()
 export class User {
@@ -20,6 +23,10 @@ export class User {
   @Column()
   @Exclude()
   password!: string;
+
+  @OneToOne(() => Profile, (profile) => profile.user, { cascade: true })
+  @JoinColumn()
+  profile!: Profile;
 
   @CreateDateColumn()
   createdAt!: Date;

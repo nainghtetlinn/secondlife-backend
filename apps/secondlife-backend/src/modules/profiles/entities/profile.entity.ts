@@ -1,0 +1,34 @@
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  OneToOne,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
+import { User } from '../../users/entities/user.entity';
+
+@Entity()
+export class Profile {
+  @PrimaryGeneratedColumn('uuid')
+  id!: string;
+
+  @Column()
+  fullName!: string;
+
+  @Column({ nullable: true })
+  avatarUrl?: string;
+
+  @OneToOne(() => User, (user) => user.profile)
+  user!: User;
+
+  @CreateDateColumn()
+  createdAt!: Date;
+
+  @UpdateDateColumn()
+  updatedAt!: Date;
+
+  constructor(partial: Partial<Profile>) {
+    Object.assign(this, partial);
+  }
+}
