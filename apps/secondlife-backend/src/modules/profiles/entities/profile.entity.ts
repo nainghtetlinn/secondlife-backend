@@ -17,6 +17,9 @@ export class Profile {
   fullName!: string;
 
   @Column({ nullable: true })
+  bio?: string;
+
+  @Column({ nullable: true })
   avatarUrl?: string;
 
   @OneToOne(() => User, (user) => user.profile)

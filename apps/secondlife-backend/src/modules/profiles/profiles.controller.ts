@@ -1,18 +1,30 @@
-import { Controller, Get } from '@nestjs/common';
+import { Body, Controller, Get, Put } from '@nestjs/common';
 import { type ControllerResult } from '../../common/types';
 import { AuthenticatedUser } from '../auth/decorators/authenticated-user.decorator';
 import { type JwtPayload } from '../auth/types/jwt-payload.type';
-import { Profile } from './entities/profile.entity';
+import { ProfileResponseDto } from './dto/profile-response.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ProfilesService } from './profiles.service';
+import { mapProfile } from './utils/map-profile';
 
 @Controller('profiles')
 export class ProfilesController {
   constructor(private readonly profilesService: ProfilesService) {}
 
   @Get('/me')
-  getProfile(
+  async me(
     @AuthenticatedUser() user: JwtPayload,
-  ): Promise<ControllerResult<Profile>> {
-    return this.profilesService.findByUserId(user.sub);
+  ): Promise<ControllerResult<ProfileResponseDto>> {
+    const p = await this.profilesService.findByUserId(user.sub);
+    return mapProfile(p);
+  }
+
+  @Put('/me')
+  async updateMe(
+    @AuthenticatedUser() user: JwtPayload,
+    @Body() dto: UpdateProfileDto,
+  ) {
+    const p = await this.profilesService.updateProfile(user.sub, dto);
+    return mapProfile(p);
   }
 }
