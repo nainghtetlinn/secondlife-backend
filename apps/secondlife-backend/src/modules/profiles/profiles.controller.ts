@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Put } from '@nestjs/common';
+import { Body, Controller, Get, Param, Put } from '@nestjs/common';
 import { type ControllerResult } from '../../common/types';
 import { AuthenticatedUser } from '../auth/decorators/authenticated-user.decorator';
 import { type JwtPayload } from '../auth/types/jwt-payload.type';
@@ -25,6 +25,14 @@ export class ProfilesController {
     @Body() dto: UpdateProfileDto,
   ): Promise<ControllerResult<ProfileResponseDto>> {
     const p = await this.profilesService.updateProfile(user.sub, dto);
+    return mapProfile(p);
+  }
+
+  @Get('/:userId')
+  async getProfile(
+    @Param('userId') userId: string,
+  ): Promise<ControllerResult<ProfileResponseDto>> {
+    const p = await this.profilesService.findByUserId(userId);
     return mapProfile(p);
   }
 }
