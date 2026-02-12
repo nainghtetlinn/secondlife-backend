@@ -3,6 +3,8 @@ import {
   ClassSerializerInterceptor,
   Controller,
   Get,
+  HttpCode,
+  HttpStatus,
   Post,
   UseGuards,
   UseInterceptors,
@@ -13,6 +15,7 @@ import { AuthService } from './auth.service';
 import { AuthenticatedUser } from './decorators/authenticated-user.decorator';
 import { Public } from './decorators/public.decorator';
 import { AuthenticatedResponseDto } from './dto/authenticated-response.dto';
+import { LoginRequestDto } from './dto/login-request.dto';
 import { RegisterRequestDto } from './dto/register-request.dto';
 import { LocalGuard } from './guards/local.guard';
 import { type JwtPayload } from './types/jwt-payload.type';
@@ -25,7 +28,9 @@ export class AuthController {
   @Public()
   @UseGuards(LocalGuard)
   @Post('/login')
+  @HttpCode(HttpStatus.OK)
   login(
+    @Body() dto: LoginRequestDto,
     @AuthenticatedUser() user: User,
   ): ControllerResult<AuthenticatedResponseDto> {
     return this.authService.login(user);
@@ -34,9 +39,9 @@ export class AuthController {
   @Public()
   @Post('/register')
   async register(
-    @Body() registerRequestDto: RegisterRequestDto,
+    @Body() dto: RegisterRequestDto,
   ): Promise<ControllerResult<AuthenticatedResponseDto>> {
-    return this.authService.register(registerRequestDto);
+    return this.authService.register(dto);
   }
 
   @Get('/me')
