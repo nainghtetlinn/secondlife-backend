@@ -3,7 +3,6 @@ import {
   Column,
   CreateDateColumn,
   Entity,
-  JoinColumn,
   OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
@@ -25,7 +24,6 @@ export class User {
   password!: string;
 
   @OneToOne(() => Profile, (profile) => profile.user, { cascade: true })
-  @JoinColumn()
   profile!: Profile;
 
   @CreateDateColumn()

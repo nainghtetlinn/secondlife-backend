@@ -1,6 +1,7 @@
-import { User } from '../../users/entities/user.entity';
-
 export class AuthenticatedResponseDto {
-  user!: User;
+  user!: {
+    id: string;
+    email: string;
+  };
   token!: string;
 }

@@ -6,7 +6,6 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
-import { plainToInstance } from 'class-transformer';
 import { User } from '../users/entities/user.entity';
 import { UsersService } from '../users/users.service';
 import { AuthenticatedResponseDto } from './dto/authenticated-response.dto';
@@ -32,7 +31,13 @@ export class AuthService {
 
   login(user: User): AuthenticatedResponseDto {
     const token = this.generateToken(user);
-    return { user, token };
+    return {
+      user: {
+        id: user.id,
+        email: user.email,
+      },
+      token,
+    };
   }
 
   async register(
@@ -48,8 +53,13 @@ export class AuthService {
 
     const token = this.generateToken(newUser);
 
-    // save returned javascript object not User instance that's why password is not excluded in response
-    return { user: plainToInstance(User, newUser), token };
+    return {
+      user: {
+        id: newUser.id,
+        email: newUser.email,
+      },
+      token,
+    };
   }
 
   private generateToken(user: User): string {

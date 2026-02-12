@@ -2,6 +2,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  JoinColumn,
   OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
@@ -23,6 +24,7 @@ export class Profile {
   avatarUrl?: string;
 
   @OneToOne(() => User, (user) => user.profile)
+  @JoinColumn()
   user!: User;
 
   @CreateDateColumn()
