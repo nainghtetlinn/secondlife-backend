@@ -23,7 +23,7 @@ export class ProfilesController {
   async updateMe(
     @AuthenticatedUser() user: JwtPayload,
     @Body() dto: UpdateProfileDto,
-  ) {
+  ): Promise<ControllerResult<ProfileResponseDto>> {
     const p = await this.profilesService.updateProfile(user.sub, dto);
     return mapProfile(p);
   }
