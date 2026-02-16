@@ -5,6 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppConfig, DbConfig } from './config';
 import { AuthModule } from './modules/auth/auth.module';
 import { JwtGuard } from './modules/auth/guards/jwt.guard';
+import { CategoriesModule } from './modules/categories/categories.module';
+import { Category } from './modules/categories/entities/category.entity';
 import { Profile } from './modules/profiles/entities/profile.entity';
 import { ProfilesModule } from './modules/profiles/profiles.module';
 import { User } from './modules/users/entities/user.entity';
@@ -21,7 +23,7 @@ import { UsersModule } from './modules/users/users.module';
         username: dbConfig.username,
         password: dbConfig.password,
         database: dbConfig.database,
-        entities: [User, Profile],
+        entities: [User, Profile, Category],
         synchronize: appConfig.env === 'development',
         logging: appConfig.env === 'development',
         logger: 'formatted-console',
@@ -32,6 +34,7 @@ import { UsersModule } from './modules/users/users.module';
     AuthModule,
     UsersModule,
     ProfilesModule,
+    CategoriesModule,
   ],
   providers: [
     {
