@@ -1,4 +1,5 @@
 import { Body, Controller, Get, Param, Put } from '@nestjs/common';
+import { ApiOperation } from '@nestjs/swagger';
 import { type ControllerResult } from '../../common/types';
 import { AuthenticatedUser } from '../auth/decorators/authenticated-user.decorator';
 import { type JwtPayload } from '../auth/types/jwt-payload.type';
@@ -11,6 +12,7 @@ import { mapProfile } from './utils/map-profile';
 export class ProfilesController {
   constructor(private readonly profilesService: ProfilesService) {}
 
+  @ApiOperation({ summary: "Get authenticated user's profile" })
   @Get('/me')
   async me(
     @AuthenticatedUser() user: JwtPayload,
@@ -19,6 +21,7 @@ export class ProfilesController {
     return mapProfile(p);
   }
 
+  @ApiOperation({ summary: "Update user's profile" })
   @Put('/me')
   async updateMe(
     @AuthenticatedUser() user: JwtPayload,
@@ -28,6 +31,7 @@ export class ProfilesController {
     return mapProfile(p);
   }
 
+  @ApiOperation({ summary: "Get user's profile" })
   @Get('/:userId')
   async getProfile(
     @Param('userId') userId: string,
