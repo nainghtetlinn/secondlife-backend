@@ -43,7 +43,7 @@ export class CategoriesController {
 
   @Delete(':id')
   async remove(@Param('id') id: string): Promise<ControllerResult<string>> {
-    const c = await this.categoriesService.remove(id);
-    return c.id;
+    await this.categoriesService.remove(id);
+    return id;
   }
 }
