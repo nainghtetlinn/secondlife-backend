@@ -11,6 +11,8 @@ import { Profile } from './modules/profiles/entities/profile.entity';
 import { ProfilesModule } from './modules/profiles/profiles.module';
 import { User } from './modules/users/entities/user.entity';
 import { UsersModule } from './modules/users/users.module';
+import { ItemsModule } from './modules/items/items.module';
+import { Item } from './modules/items/entities/item.entity';
 
 @Module({
   imports: [
@@ -23,7 +25,7 @@ import { UsersModule } from './modules/users/users.module';
         username: dbConfig.username,
         password: dbConfig.password,
         database: dbConfig.database,
-        entities: [User, Profile, Category],
+        entities: [User, Profile, Category, Item],
         synchronize: appConfig.env === 'development',
         logging: appConfig.env === 'development',
         logger: 'formatted-console',
@@ -35,6 +37,7 @@ import { UsersModule } from './modules/users/users.module';
     UsersModule,
     ProfilesModule,
     CategoriesModule,
+    ItemsModule,
   ],
   providers: [
     {
