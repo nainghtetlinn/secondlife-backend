@@ -91,7 +91,9 @@ export class ItemsService {
     return this.itemRepo.save(item);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} item`;
+  async remove(id: string): Promise<Item> {
+    const item = await this.findById(id);
+
+    return this.itemRepo.remove(item);
   }
 }
