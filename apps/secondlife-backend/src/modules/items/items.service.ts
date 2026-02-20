@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CategoriesService } from '../categories/categories.service';
@@ -75,8 +79,16 @@ export class ItemsService {
     return item;
   }
 
-  update(id: number, updateItemDto: UpdateItemDto) {
-    return `This action updates a #${id} item`;
+  async update(id: string, dto: UpdateItemDto): Promise<Item> {
+    if (Object.keys(dto).length === 0) {
+      throw new BadRequestException('Update body cannot be empty');
+    }
+
+    const item = await this.findById(id);
+
+    Object.assign(item, dto);
+
+    return this.itemRepo.save(item);
   }
 
   remove(id: number) {
