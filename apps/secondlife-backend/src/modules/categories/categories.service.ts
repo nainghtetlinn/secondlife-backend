@@ -42,7 +42,7 @@ export class CategoriesService {
     });
   }
 
-  async findOneById(id: string): Promise<Category> {
+  async findById(id: string): Promise<Category> {
     const category = await this.categoryRepo.findOneBy({
       id,
     });
@@ -55,7 +55,7 @@ export class CategoriesService {
   }
 
   async update(id: string, dto: UpdateCategoryDto): Promise<Category> {
-    const category = await this.findOneById(id);
+    const category = await this.findById(id);
 
     if (dto.name) {
       category.name = dto.name;
@@ -66,7 +66,7 @@ export class CategoriesService {
   }
 
   async remove(id: string): Promise<Category> {
-    const category = await this.findOneById(id);
+    const category = await this.findById(id);
 
     return this.categoryRepo.remove(category);
   }

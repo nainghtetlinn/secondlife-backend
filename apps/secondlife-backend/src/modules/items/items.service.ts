@@ -16,7 +16,7 @@ export class ItemsService {
   ) {}
 
   async create(userId: string, dto: CreateItemDto): Promise<Item> {
-    const category = await this.categoryService.findOneById(dto.categoryId);
+    const category = await this.categoryService.findById(dto.categoryId);
     const profile = await this.profileService.findByUserId(userId);
 
     const item = this.itemRepo.create({
