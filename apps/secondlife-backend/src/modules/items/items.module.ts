@@ -4,9 +4,10 @@ import { CategoriesModule } from '../categories/categories.module';
 import { Item } from './entities/item.entity';
 import { ItemsController } from './items.controller';
 import { ItemsService } from './items.service';
+import { ProfilesModule } from '../profiles/profiles.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Item]), CategoriesModule],
+  imports: [TypeOrmModule.forFeature([Item]), CategoriesModule, ProfilesModule],
   controllers: [ItemsController],
   providers: [ItemsService],
 })

@@ -10,8 +10,11 @@ export function mapItem(i: Item): ItemResponseDto {
     condition: i.condition,
     price: i.price,
     status: i.status,
-    categoryId: i.category.id,
-    sellerId: i.seller.id,
+    category: i.category.name,
+    seller: {
+      id: i.seller.user.id,
+      fullName: i.seller.fullName,
+    },
     createdAt: i.createdAt,
   };
 }

@@ -30,8 +30,9 @@ export class ItemsController {
   }
 
   @Get()
-  findAll() {
-    return this.itemsService.findAll();
+  async findAll(): Promise<ControllerResult<ItemResponseDto[]>> {
+    const is = await this.itemsService.findAll();
+    return is.map(mapItem);
   }
 
   @Get(':id')

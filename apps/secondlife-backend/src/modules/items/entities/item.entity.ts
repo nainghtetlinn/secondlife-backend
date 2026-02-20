@@ -8,7 +8,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { Category } from '../../categories/entities/category.entity';
-import { User } from '../../users/entities/user.entity';
+import { Profile } from '../../profiles/entities/profile.entity';
 
 @Entity()
 export class Item {
@@ -33,9 +33,9 @@ export class Item {
   @Column('int')
   condition!: number;
 
-  @ManyToOne(() => User)
+  @ManyToOne(() => Profile)
   @JoinColumn()
-  seller!: User;
+  seller!: Profile;
 
   @ManyToOne(() => Category)
   @JoinColumn()

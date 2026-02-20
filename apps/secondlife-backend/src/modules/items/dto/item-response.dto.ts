@@ -6,7 +6,10 @@ export class ItemResponseDto {
   city!: string;
   status!: 'ACTIVE' | 'SOLD' | 'HIDDEN';
   condition!: number;
-  sellerId!: string;
-  categoryId!: string;
+  category!: string;
+  seller!: {
+    id: string;
+    fullName: string;
+  };
   createdAt!: Date;
 }
