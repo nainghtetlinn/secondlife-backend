@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CategoriesService } from '../categories/categories.service';
@@ -51,8 +51,28 @@ export class ItemsService {
     });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} item`;
+  async findById(id: string): Promise<Item> {
+    const item = await this.itemRepo.findOne({
+      relations: ['seller', 'seller.user', 'category'],
+      where: {
+        id,
+      },
+      select: {
+        category: {
+          name: true,
+        },
+        seller: {
+          fullName: true,
+          user: {
+            id: true,
+          },
+        },
+      },
+    });
+
+    if (!item) throw new NotFoundException('Item not found');
+
+    return item;
   }
 
   update(id: number, updateItemDto: UpdateItemDto) {

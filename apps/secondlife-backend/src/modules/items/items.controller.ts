@@ -36,8 +36,11 @@ export class ItemsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.itemsService.findOne(+id);
+  async findOne(
+    @Param('id') id: string,
+  ): Promise<ControllerResult<ItemResponseDto>> {
+    const i = await this.itemsService.findById(id);
+    return mapItem(i);
   }
 
   @Patch(':id')
