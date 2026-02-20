@@ -16,6 +16,12 @@ export class ProfilesService {
         user: { id: userId },
       },
       relations: ['user'],
+      select: {
+        user: {
+          id: true,
+          email: true,
+        },
+      },
     });
 
     if (!profile) throw new NotFoundException('Profile not found');
