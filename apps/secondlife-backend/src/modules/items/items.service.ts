@@ -1,3 +1,4 @@
+import { ForbiddenError } from '@casl/ability';
 import {
   BadRequestException,
   Injectable,
@@ -5,6 +6,8 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { AbilityFactory, Action } from '../ability/ability-factory';
+import { JwtPayload } from '../auth/types/jwt-payload.type';
 import { CategoriesService } from '../categories/categories.service';
 import { ProfilesService } from '../profiles/profiles.service';
 import { CreateItemDto } from './dto/create-item.dto';
@@ -17,6 +20,7 @@ export class ItemsService {
     @InjectRepository(Item) private itemRepo: Repository<Item>,
     private categoryService: CategoriesService,
     private profileService: ProfilesService,
+    private abilityFactory: AbilityFactory,
   ) {}
 
   async create(userId: string, dto: CreateItemDto): Promise<Item> {
@@ -79,12 +83,20 @@ export class ItemsService {
     return item;
   }
 
-  async update(id: string, dto: UpdateItemDto): Promise<Item> {
+  async update(
+    id: string,
+    dto: UpdateItemDto,
+    user: JwtPayload,
+  ): Promise<Item> {
     if (Object.keys(dto).length === 0) {
       throw new BadRequestException('Update body cannot be empty');
     }
 
     const item = await this.findById(id);
+
+    const ability = this.abilityFactory.createForJwtPayload(user);
+
+    ForbiddenError.from(ability).throwUnlessCan(Action.Update, item);
 
     Object.assign(item, dto);
 

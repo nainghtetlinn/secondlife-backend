@@ -50,10 +50,11 @@ export class ItemsController {
   @ApiOperation({ summary: 'Update item' })
   @Patch(':id')
   async update(
+    @AuthenticatedUser() user: JwtPayload,
     @Param('id') id: string,
     @Body() dto: UpdateItemDto,
   ): Promise<ControllerResult<ItemResponseDto>> {
-    const i = await this.itemsService.update(id, dto);
+    const i = await this.itemsService.update(id, dto, user);
     return mapItem(i);
   }
 

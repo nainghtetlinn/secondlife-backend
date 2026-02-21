@@ -8,6 +8,7 @@ import {
 import { Response } from 'express';
 import { ValidationFailedException } from '../exceptions/validation-failed.exception';
 import { ApiResponse } from '../types';
+import { ForbiddenError } from '@casl/ability';
 
 @Catch()
 export class ApiExceptionFilter implements ExceptionFilter {
@@ -26,6 +27,9 @@ export class ApiExceptionFilter implements ExceptionFilter {
       if (exception instanceof ValidationFailedException) {
         error = exception.validationErrors;
       }
+    } else if (exception instanceof ForbiddenError) {
+      status = HttpStatus.FORBIDDEN;
+      message = exception.message;
     }
 
     const apiResponse: ApiResponse<undefined> = {
