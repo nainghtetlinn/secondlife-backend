@@ -15,11 +15,13 @@ import { ItemResponseDto } from './dto/item-response.dto';
 import { UpdateItemDto } from './dto/update-item.dto';
 import { ItemsService } from './items.service';
 import { mapItem } from './utils/map-item';
+import { ApiOperation } from '@nestjs/swagger';
 
 @Controller('items')
 export class ItemsController {
   constructor(private readonly itemsService: ItemsService) {}
 
+  @ApiOperation({ summary: 'Create new item' })
   @Post()
   async create(
     @AuthenticatedUser() user: JwtPayload,
@@ -29,12 +31,14 @@ export class ItemsController {
     return mapItem(i);
   }
 
+  @ApiOperation({ summary: 'Get all active items' })
   @Get()
   async findAll(): Promise<ControllerResult<ItemResponseDto[]>> {
     const is = await this.itemsService.findAll();
     return is.map(mapItem);
   }
 
+  @ApiOperation({ summary: 'Get item' })
   @Get(':id')
   async findOne(
     @Param('id') id: string,
@@ -43,6 +47,7 @@ export class ItemsController {
     return mapItem(i);
   }
 
+  @ApiOperation({ summary: 'Update item' })
   @Patch(':id')
   async update(
     @Param('id') id: string,
@@ -52,6 +57,7 @@ export class ItemsController {
     return mapItem(i);
   }
 
+  @ApiOperation({ summary: 'Remove item' })
   @Delete(':id')
   async remove(@Param('id') id: string): Promise<ControllerResult<string>> {
     await this.itemsService.remove(id);
