@@ -9,6 +9,8 @@ import {
 } from '@nestjs/common';
 import { ApiOperation } from '@nestjs/swagger';
 import { type ControllerResult } from '../../common/types';
+import { AuthenticatedUser } from '../auth/decorators/authenticated-user.decorator';
+import { type JwtPayload } from '../auth/types/jwt-payload.type';
 import { CategoriesService } from './categories.service';
 import { CategoryResponseDto } from './dto/category-response.dto';
 import { CreateCategoryDto } from './dto/create-category.dto';
@@ -22,9 +24,10 @@ export class CategoriesController {
   @ApiOperation({ summary: 'Create new category' })
   @Post()
   async create(
+    @AuthenticatedUser() user: JwtPayload,
     @Body() dto: CreateCategoryDto,
   ): Promise<ControllerResult<CategoryResponseDto>> {
-    const c = await this.categoriesService.create(dto);
+    const c = await this.categoriesService.create(dto, user);
     return mapCategory(c);
   }
 
@@ -38,17 +41,21 @@ export class CategoriesController {
   @ApiOperation({ summary: 'Update category' })
   @Patch(':id')
   async update(
+    @AuthenticatedUser() user: JwtPayload,
     @Param('id') id: string,
     @Body() dto: UpdateCategoryDto,
   ): Promise<ControllerResult<CategoryResponseDto>> {
-    const c = await this.categoriesService.update(id, dto);
+    const c = await this.categoriesService.update(id, dto, user);
     return mapCategory(c);
   }
 
   @ApiOperation({ summary: 'Delete category' })
   @Delete(':id')
-  async remove(@Param('id') id: string): Promise<ControllerResult<string>> {
-    await this.categoriesService.remove(id);
+  async remove(
+    @AuthenticatedUser() user: JwtPayload,
+    @Param('id') id: string,
+  ): Promise<ControllerResult<string>> {
+    await this.categoriesService.remove(id, user);
     return id;
   }
 }

@@ -33,6 +33,22 @@ export class AbilityFactory {
       createMongoAbility,
     );
 
+    if (user.role === 'MODERATOR') {
+      can(Action.Manage, 'all');
+
+      return build({
+        detectSubjectType: (item) =>
+          item.constructor as ExtractSubjectType<Subjects>,
+      });
+    }
+
+    /***** Category *****/
+    cannot([Action.Create, Action.Update, Action.Delete], Category).because(
+      'Only moderators can manage categories',
+    );
+    ///////////////////////////
+
+    /***** Item *****/
     can(Action.Update, Item, {
       'seller.user.id': user.sub,
     } as any);
@@ -41,6 +57,7 @@ export class AbilityFactory {
         $ne: user.sub,
       },
     } as any).because('Users can only update their own items');
+    ///////////////////////////
 
     return build({
       detectSubjectType: (item) =>
