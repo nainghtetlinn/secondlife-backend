@@ -1,14 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+import { PartialType } from '@nestjs/swagger';
+import { CreateProfileDto } from './create-profile.dto';
 
-export class UpdateProfileDto {
-  @ApiProperty()
-  @IsOptional()
-  @IsString()
-  fullName?: string;
-
-  @ApiProperty()
-  @IsOptional()
-  @IsString()
-  bio?: string;
-}
+export class UpdateProfileDto extends PartialType(CreateProfileDto) {}

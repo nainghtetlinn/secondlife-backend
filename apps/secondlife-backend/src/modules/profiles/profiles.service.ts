@@ -1,8 +1,12 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Profile } from './entities/profile.entity';
 import { UpdateProfileDto } from './dto/update-profile.dto';
+import { Profile } from './entities/profile.entity';
 
 @Injectable()
 export class ProfilesService {
@@ -29,13 +33,15 @@ export class ProfilesService {
     return profile;
   }
 
-  async updateProfile(userId: string, dto: UpdateProfileDto): Promise<Profile> {
+  async update(userId: string, dto: UpdateProfileDto): Promise<Profile> {
+    if (Object.keys(dto).length === 0) {
+      throw new BadRequestException('Update body cannot be empty');
+    }
+
     const profile = await this.findByUserId(userId);
-    Object.keys(dto).forEach((key) => {
-      if (dto[key] !== undefined) {
-        profile[key] = dto[key];
-      }
-    });
+
+    Object.assign(profile, dto);
+
     return this.profileRepo.save(profile);
   }
 }

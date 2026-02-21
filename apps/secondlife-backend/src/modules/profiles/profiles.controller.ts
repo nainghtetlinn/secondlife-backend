@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Put } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch } from '@nestjs/common';
 import { ApiOperation } from '@nestjs/swagger';
 import { type ControllerResult } from '../../common/types';
 import { AuthenticatedUser } from '../auth/decorators/authenticated-user.decorator';
@@ -22,12 +22,12 @@ export class ProfilesController {
   }
 
   @ApiOperation({ summary: "Update user's profile" })
-  @Put('/me')
+  @Patch('/me')
   async updateMe(
     @AuthenticatedUser() user: JwtPayload,
     @Body() dto: UpdateProfileDto,
   ): Promise<ControllerResult<ProfileResponseDto>> {
-    const p = await this.profilesService.updateProfile(user.sub, dto);
+    const p = await this.profilesService.update(user.sub, dto);
     return mapProfile(p);
   }
 

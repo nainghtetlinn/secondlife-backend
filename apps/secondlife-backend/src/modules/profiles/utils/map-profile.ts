@@ -3,8 +3,8 @@ import { Profile } from '../entities/profile.entity';
 
 export function mapProfile(p: Profile): ProfileResponseDto {
   return {
-    userId: p.user.id,
-    email: p.user.email,
+    userId: p.user?.id,
+    email: p.user?.email,
     fullName: p.fullName,
     bio: p.bio,
     avatarUrl: p.avatarUrl,
