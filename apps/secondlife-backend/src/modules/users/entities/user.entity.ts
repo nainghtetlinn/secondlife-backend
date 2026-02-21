@@ -23,8 +23,11 @@ export class User {
   @Exclude()
   password!: string;
 
+  @Column({ default: 'USER' })
+  role!: 'MODERATOR' | 'USER';
+
   @OneToOne(() => Profile, (profile) => profile.user, { cascade: true })
-  profile!: Profile;
+  profile?: Profile;
 
   @CreateDateColumn()
   createdAt!: Date;
