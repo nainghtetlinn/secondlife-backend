@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateUserDto } from './dto/create-user.dto';
@@ -18,9 +18,21 @@ export class UsersService {
     });
   }
 
-  findByEmail(email: string): Promise<User | null> {
-    return this.userRepo.findOneBy({
+  async findByEmail(email: string): Promise<User> {
+    const user = await this.userRepo.findOneBy({
       email,
+    });
+
+    if (!user) throw new NotFoundException('User not found');
+
+    return user;
+  }
+
+  existsByEmail(email: string): Promise<boolean> {
+    return this.userRepo.exists({
+      where: {
+        email,
+      },
     });
   }
 }

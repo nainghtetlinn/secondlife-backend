@@ -1,7 +1,6 @@
 import {
   BadRequestException,
   Injectable,
-  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
@@ -21,7 +20,6 @@ export class AuthService {
 
   async validateUser(email: string, password: string): Promise<User> {
     const user = await this.usersService.findByEmail(email);
-    if (!user) throw new NotFoundException('User not found');
 
     const match = await this.comparePassword(password, user.password);
     if (!match) throw new UnauthorizedException('Invalid credentials');
@@ -40,16 +38,12 @@ export class AuthService {
     };
   }
 
-  async register(
-    registerRequestDto: RegisterRequestDto,
-  ): Promise<AuthenticatedResponseDto> {
-    const user = await this.usersService.findByEmail(registerRequestDto.email);
-    if (user) throw new BadRequestException('User already exists');
+  async register(dto: RegisterRequestDto): Promise<AuthenticatedResponseDto> {
+    const exists = await this.usersService.existsByEmail(dto.email);
+    if (exists) throw new BadRequestException('User already exists');
 
-    registerRequestDto.password = await this.hashPassword(
-      registerRequestDto.password,
-    );
-    const newUser = await this.usersService.create(registerRequestDto);
+    dto.password = await this.hashPassword(dto.password);
+    const newUser = await this.usersService.create(dto);
 
     const token = this.generateToken(newUser);
 
