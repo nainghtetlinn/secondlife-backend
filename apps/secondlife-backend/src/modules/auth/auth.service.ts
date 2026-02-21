@@ -33,6 +33,7 @@ export class AuthService {
       user: {
         id: user.id,
         email: user.email,
+        role: user.role,
       },
       token,
     };
@@ -51,13 +52,18 @@ export class AuthService {
       user: {
         id: newUser.id,
         email: newUser.email,
+        role: newUser.role,
       },
       token,
     };
   }
 
   private generateToken(user: User): string {
-    const payload: JwtPayload = { sub: user.id, email: user.email };
+    const payload: JwtPayload = {
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+    };
     return this.jwtService.sign(payload);
   }
 

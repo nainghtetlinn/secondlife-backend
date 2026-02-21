@@ -49,6 +49,7 @@ export class AuthController {
     return new User({
       id: user.sub,
       email: user.email,
+      role: user.role,
     });
   }
 }
