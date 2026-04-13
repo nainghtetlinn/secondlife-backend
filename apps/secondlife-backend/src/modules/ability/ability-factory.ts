@@ -47,14 +47,14 @@ export class AbilityFactory {
       ///////////////////////////
 
       /***** Item *****/
-      can(Action.Update, Item, {
+      can([Action.Update, Action.Delete], Item, {
         'seller.user.id': user.sub,
       } as any);
-      cannot(Action.Update, Item, {
+      cannot([Action.Update, Action.Delete], Item, {
         'seller.user.id': {
           $ne: user.sub,
         },
-      } as any).because('Users can only update their own items');
+      } as any).because('Users can only manage their own items');
       ///////////////////////////
     }
 

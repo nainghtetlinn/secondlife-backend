@@ -60,8 +60,11 @@ export class ItemsController {
 
   @ApiOperation({ summary: 'Remove item' })
   @Delete(':id')
-  async remove(@Param('id') id: string): Promise<ControllerResult<string>> {
-    await this.itemsService.remove(id);
+  async remove(
+    @AuthenticatedUser() user: JwtPayload,
+    @Param('id') id: string,
+  ): Promise<ControllerResult<string>> {
+    await this.itemsService.remove(id, user);
     return id;
   }
 }

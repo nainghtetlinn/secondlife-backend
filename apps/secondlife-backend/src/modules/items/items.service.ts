@@ -1,4 +1,3 @@
-import { ForbiddenError } from '@casl/ability';
 import {
   BadRequestException,
   Injectable,
@@ -34,6 +33,32 @@ export class ItemsService {
     });
 
     return this.itemRepo.save(item);
+  }
+
+  async update(
+    id: string,
+    dto: UpdateItemDto,
+    user: JwtPayload,
+  ): Promise<Item> {
+    if (Object.keys(dto).length === 0) {
+      throw new BadRequestException('Update body cannot be empty');
+    }
+
+    const item = await this.findById(id);
+
+    this.abilityFactory.checkPermission(user, Action.Update, item);
+
+    Object.assign(item, dto);
+
+    return this.itemRepo.save(item);
+  }
+
+  async remove(id: string, user: JwtPayload): Promise<Item> {
+    const item = await this.findById(id);
+
+    this.abilityFactory.checkPermission(user, Action.Delete, item);
+
+    return this.itemRepo.remove(item);
   }
 
   findAll(): Promise<Item[]> {
@@ -81,31 +106,5 @@ export class ItemsService {
     if (!item) throw new NotFoundException('Item not found');
 
     return item;
-  }
-
-  async update(
-    id: string,
-    dto: UpdateItemDto,
-    user: JwtPayload,
-  ): Promise<Item> {
-    if (Object.keys(dto).length === 0) {
-      throw new BadRequestException('Update body cannot be empty');
-    }
-
-    const item = await this.findById(id);
-
-    const ability = this.abilityFactory.createForJwtPayload(user);
-
-    ForbiddenError.from(ability).throwUnlessCan(Action.Update, item);
-
-    Object.assign(item, dto);
-
-    return this.itemRepo.save(item);
-  }
-
-  async remove(id: string): Promise<Item> {
-    const item = await this.findById(id);
-
-    return this.itemRepo.remove(item);
   }
 }
