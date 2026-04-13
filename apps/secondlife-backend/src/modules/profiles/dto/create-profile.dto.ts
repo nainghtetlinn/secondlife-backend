@@ -12,4 +12,10 @@ export class CreateProfileDto {
   @IsNotEmpty()
   @IsString()
   bio?: string;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsNotEmpty()
+  @IsString()
+  avatarUrl?: string;
 }

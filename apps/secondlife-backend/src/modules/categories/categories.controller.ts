@@ -7,7 +7,7 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { ApiOperation } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
 import { type ControllerResult } from '../../common/types';
 import { AuthenticatedUser } from '../auth/decorators/authenticated-user.decorator';
 import { type JwtPayload } from '../auth/types/jwt-payload.type';
@@ -21,6 +21,7 @@ import { mapCategory } from './utils/map-category';
 export class CategoriesController {
   constructor(private readonly categoriesService: CategoriesService) {}
 
+  @ApiOkResponse({ type: CategoryResponseDto })
   @ApiOperation({ summary: 'Create new category' })
   @Post()
   async create(
@@ -31,6 +32,7 @@ export class CategoriesController {
     return mapCategory(c);
   }
 
+  @ApiOkResponse({ type: CategoryResponseDto, isArray: true })
   @ApiOperation({ summary: 'Get all categories' })
   @Get()
   async findAll(): Promise<ControllerResult<CategoryResponseDto[]>> {
@@ -38,6 +40,7 @@ export class CategoriesController {
     return cs.map(mapCategory);
   }
 
+  @ApiOkResponse({ type: CategoryResponseDto })
   @ApiOperation({ summary: 'Update category' })
   @Patch(':id')
   async update(

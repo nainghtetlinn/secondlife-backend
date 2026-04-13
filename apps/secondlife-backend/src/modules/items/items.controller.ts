@@ -7,7 +7,7 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { ApiOperation } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
 import { ControllerResult } from '../../common/types';
 import { AuthenticatedUser } from '../auth/decorators/authenticated-user.decorator';
 import { type JwtPayload } from '../auth/types/jwt-payload.type';
@@ -21,6 +21,7 @@ import { mapItem } from './utils/map-item';
 export class ItemsController {
   constructor(private readonly itemsService: ItemsService) {}
 
+  @ApiOkResponse({ type: ItemResponseDto })
   @ApiOperation({ summary: 'Create new item' })
   @Post()
   async create(
@@ -31,6 +32,7 @@ export class ItemsController {
     return mapItem(i);
   }
 
+  @ApiOkResponse({ type: ItemResponseDto, isArray: true })
   @ApiOperation({ summary: 'Get all active items' })
   @Get()
   async findAll(): Promise<ControllerResult<ItemResponseDto[]>> {
@@ -38,6 +40,7 @@ export class ItemsController {
     return is.map(mapItem);
   }
 
+  @ApiOkResponse({ type: ItemResponseDto })
   @ApiOperation({ summary: 'Get item' })
   @Get(':id')
   async findOne(
@@ -47,6 +50,7 @@ export class ItemsController {
     return mapItem(i);
   }
 
+  @ApiOkResponse({ type: ItemResponseDto })
   @ApiOperation({ summary: 'Update item' })
   @Patch(':id')
   async update(

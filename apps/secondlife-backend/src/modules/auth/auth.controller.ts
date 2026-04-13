@@ -19,12 +19,15 @@ import { LoginRequestDto } from './dto/login-request.dto';
 import { RegisterRequestDto } from './dto/register-request.dto';
 import { LocalGuard } from './guards/local.guard';
 import { type JwtPayload } from './types/jwt-payload.type';
+import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
 
 @Controller('auth')
 @UseInterceptors(ClassSerializerInterceptor)
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  @ApiOkResponse({ type: AuthenticatedResponseDto })
+  @ApiOperation({ summary: 'Login' })
   @Public()
   @UseGuards(LocalGuard)
   @Post('/login')
@@ -36,6 +39,8 @@ export class AuthController {
     return this.authService.login(user);
   }
 
+  @ApiOkResponse({ type: AuthenticatedResponseDto })
+  @ApiOperation({ summary: 'Register' })
   @Public()
   @Post('/register')
   async register(
@@ -44,6 +49,8 @@ export class AuthController {
     return this.authService.register(dto);
   }
 
+  @ApiOkResponse({ type: AuthenticatedResponseDto })
+  @ApiOperation({ summary: 'Get logged in user' })
   @Get('/me')
   getMe(@AuthenticatedUser() user: JwtPayload): ControllerResult<User> {
     return new User({
