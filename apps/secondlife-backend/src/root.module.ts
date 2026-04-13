@@ -13,6 +13,7 @@ import { User } from './modules/users/entities/user.entity';
 import { UsersModule } from './modules/users/users.module';
 import { ItemsModule } from './modules/items/items.module';
 import { Item } from './modules/items/entities/item.entity';
+import { AbilityModule } from './modules/ability/ability.module';
 
 @Module({
   imports: [
@@ -27,7 +28,7 @@ import { Item } from './modules/items/entities/item.entity';
         database: dbConfig.database,
         entities: [User, Profile, Category, Item],
         synchronize: appConfig.env === 'development',
-        logging: appConfig.env === 'development',
+        // logging: appConfig.env === 'development',
         logger: 'formatted-console',
       }),
     }),
@@ -38,6 +39,7 @@ import { Item } from './modules/items/entities/item.entity';
     ProfilesModule,
     CategoriesModule,
     ItemsModule,
+    AbilityModule,
   ],
   providers: [
     {
