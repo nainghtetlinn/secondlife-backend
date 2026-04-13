@@ -21,8 +21,7 @@ export class CategoriesService {
   ) {}
 
   async create(dto: CreateCategoryDto, user: JwtPayload): Promise<Category> {
-    const ability = this.abilityFactory.createForJwtPayload(user);
-    ForbiddenError.from(ability).throwUnlessCan(Action.Create, Category);
+    this.abilityFactory.checkPermission(user, Action.Create, Category);
 
     const slug = dto.name.toLowerCase().replace(/\s+/g, '-');
 

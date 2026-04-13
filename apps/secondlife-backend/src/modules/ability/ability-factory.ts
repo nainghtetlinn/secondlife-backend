@@ -2,10 +2,11 @@ import {
   AbilityBuilder,
   createMongoAbility,
   ExtractSubjectType,
+  ForbiddenError,
   InferSubjects,
   MongoAbility,
 } from '@casl/ability';
-import { Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable } from '@nestjs/common';
 import { JwtPayload } from '../auth/types/jwt-payload.type';
 import { Category } from '../categories/entities/category.entity';
 import { Item } from '../items/entities/item.entity';
@@ -34,34 +35,45 @@ export class AbilityFactory {
     );
 
     if (user.role === 'MODERATOR') {
+      /***** MODERATOR *****/
       can(Action.Manage, 'all');
+    } else {
+      /***** USER *****/
 
-      return build({
-        detectSubjectType: (item) =>
-          item.constructor as ExtractSubjectType<Subjects>,
-      });
+      /***** Category *****/
+      cannot([Action.Create, Action.Update, Action.Delete], Category).because(
+        'Only moderators can manage categories',
+      );
+      ///////////////////////////
+
+      /***** Item *****/
+      can(Action.Update, Item, {
+        'seller.user.id': user.sub,
+      } as any);
+      cannot(Action.Update, Item, {
+        'seller.user.id': {
+          $ne: user.sub,
+        },
+      } as any).because('Users can only update their own items');
+      ///////////////////////////
     }
-
-    /***** Category *****/
-    cannot([Action.Create, Action.Update, Action.Delete], Category).because(
-      'Only moderators can manage categories',
-    );
-    ///////////////////////////
-
-    /***** Item *****/
-    can(Action.Update, Item, {
-      'seller.user.id': user.sub,
-    } as any);
-    cannot(Action.Update, Item, {
-      'seller.user.id': {
-        $ne: user.sub,
-      },
-    } as any).because('Users can only update their own items');
-    ///////////////////////////
 
     return build({
       detectSubjectType: (item) =>
         item.constructor as ExtractSubjectType<Subjects>,
     });
+  }
+
+  checkPermission(user: JwtPayload, action: Action, subject: Subjects) {
+    const ability = this.createForJwtPayload(user);
+
+    try {
+      ForbiddenError.from(ability).throwUnlessCan(action, subject);
+    } catch (error) {
+      if (error instanceof ForbiddenError) {
+        throw new ForbiddenException(error.message);
+      }
+      throw error;
+    }
   }
 }
