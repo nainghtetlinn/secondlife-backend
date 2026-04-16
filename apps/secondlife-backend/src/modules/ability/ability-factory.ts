@@ -12,6 +12,7 @@ import { Category } from '../categories/entities/category.entity';
 import { Item } from '../items/entities/item.entity';
 import { Profile } from '../profiles/entities/profile.entity';
 import { User } from '../users/entities/user.entity';
+import { UserRole } from '../users/entities/user.role';
 
 export enum Action {
   Manage = 'manage',
@@ -34,9 +35,19 @@ export class AbilityFactory {
       createMongoAbility,
     );
 
-    if (user.role === 'MODERATOR') {
-      /***** MODERATOR *****/
+    if (user.role === UserRole.ADMIN) {
+      /***** ADMIN *****/
       can(Action.Manage, 'all');
+    } else if (user.role === UserRole.MODERATOR) {
+      /***** MODERATOR *****/
+
+      /***** Category *****/
+      can(Action.Manage, Category);
+      ///////////////////////////
+
+      /***** Item *****/
+      can([Action.Update, Action.Delete], Item);
+      ///////////////////////////
     } else {
       /***** USER *****/
 

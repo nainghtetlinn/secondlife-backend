@@ -1,4 +1,7 @@
 secondlife-backend:
+  seed:
+    email: ${SEED_EMAIL}
+    password: ${SEED_PASSWORD}
   jwt:
     secret: ${JWT_SECRET}
     expiresIn: '30d'

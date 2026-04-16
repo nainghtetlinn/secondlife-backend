@@ -8,6 +8,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { Profile } from '../../profiles/entities/profile.entity';
+import { UserRole } from './user.role';
 
 @Entity()
 export class User {
@@ -23,8 +24,8 @@ export class User {
   @Exclude()
   password!: string;
 
-  @Column({ default: 'USER' })
-  role!: 'MODERATOR' | 'USER';
+  @Column({ type: 'enum', enum: UserRole, default: UserRole.USER })
+  role!: UserRole;
 
   @OneToOne(() => Profile, (profile) => profile.user, { cascade: true })
   profile?: Profile;
