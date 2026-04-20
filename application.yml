@@ -11,3 +11,10 @@ secondlife-backend:
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     database: ${DB_DATABASE}
+  aws:
+    region: ${AWS_REGION}
+    endpoint: ${LOCALSTACK_ENDPOINT}
+    accessKeyId: ${AWS_ACCESS_KEY_ID}
+    secretAccessKey: ${AWS_SECRET_ACCESS_KEY}
+    s3:
+      bucketName: ${S3_BUCKET_NAME}

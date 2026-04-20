@@ -14,6 +14,7 @@ import { UsersModule } from './modules/users/users.module';
 import { ItemsModule } from './modules/items/items.module';
 import { Item } from './modules/items/entities/item.entity';
 import { AbilityModule } from './modules/ability/ability.module';
+import { AwsModule } from './modules/aws/aws.module';
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { AbilityModule } from './modules/ability/ability.module';
     CategoriesModule,
     ItemsModule,
     AbilityModule,
+    AwsModule,
   ],
   providers: [
     {
