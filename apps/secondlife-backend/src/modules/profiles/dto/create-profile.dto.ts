@@ -2,20 +2,14 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreateProfileDto {
-  @ApiProperty()
+  @ApiProperty({ type: 'string' })
   @IsNotEmpty()
   @IsString()
   fullName!: string;
 
-  @ApiProperty()
+  @ApiProperty({ type: 'string' })
   @IsOptional()
   @IsNotEmpty()
   @IsString()
-  bio?: string;
-
-  @ApiProperty()
-  @IsOptional()
-  @IsNotEmpty()
-  @IsString()
-  avatarUrl?: string;
+  bio?: string | null;
 }

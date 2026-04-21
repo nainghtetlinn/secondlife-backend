@@ -1,8 +1,13 @@
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import { Injectable } from '@nestjs/common';
-import { v4 as uuid } from 'uuid';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { Injectable } from '@nestjs/common';
 import { AwsConfig } from '../../config';
+
+export type PresignedUpload = {
+  uploadUrl: string;
+  key: string;
+  publicUrl: string;
+};
 
 @Injectable()
 export class S3Service {
@@ -20,19 +25,20 @@ export class S3Service {
     });
   }
 
-  async getUploadUrl(userId: string) {
-    const key = `profile/${userId}/${uuid()}.jpg`;
-
+  async requestPresignedObjectUploadUrl(
+    key: string,
+    options: { contentType: string; expiresInSeconds: number },
+  ) {
     const command = new PutObjectCommand({
       Bucket: this.awsConfig.s3BucketName,
       Key: key,
-      ContentType: 'image/jpeg',
+      ContentType: options.contentType,
     });
 
-    const url = await getSignedUrl(this.s3Client, command, {
-      expiresIn: 60 * 5,
+    const uploadUrl = await getSignedUrl(this.s3Client, command, {
+      expiresIn: options.expiresInSeconds,
     });
 
-    return { uploadUrl: url, key };
+    return { uploadUrl, key, publicUrl: uploadUrl.split('?')[0] };
   }
 }
