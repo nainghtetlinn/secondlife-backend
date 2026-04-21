@@ -8,6 +8,7 @@ services:
       - SERVICES=s3
       - DEBUG=1
       - AWS_DEFAULT_REGION=us-east-1
+      - S3_SKIP_SIGNATURE_VALIDATION=0
       - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN}
     volumes:
       - './.volume:/var/lib/localstack'
