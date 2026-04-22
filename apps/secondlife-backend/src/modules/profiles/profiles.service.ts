@@ -89,4 +89,17 @@ export class ProfilesService {
 
     return this.profileRepo.save(profile);
   }
+
+  async removeAvatar(userId: string): Promise<Profile> {
+    const profile = await this.findByUserId(userId);
+
+    if (!profile.avatarUrl) {
+      throw new NotFoundException('No avatar to remove');
+    }
+
+    await this.s3Service.deleteObjectByUrl(profile.avatarUrl);
+
+    profile.avatarUrl = null;
+    return this.profileRepo.save(profile);
+  }
 }

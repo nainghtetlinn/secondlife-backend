@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+} from '@nestjs/common';
 import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
 import { type ControllerResult } from '../../common/types';
 import { AuthenticatedUser } from '../auth/decorators/authenticated-user.decorator';
@@ -31,6 +39,16 @@ export class ProfilesController {
     @AuthenticatedUser() user: JwtPayload,
   ): Promise<ControllerResult<ProfileResponseDto>> {
     const p = await this.profilesService.confirmAvatarUpload(user.sub);
+    return mapProfile(p);
+  }
+
+  @ApiOkResponse({ type: ProfileResponseDto })
+  @ApiOperation({ summary: 'Remove avatar' })
+  @Delete('/me/avatar')
+  async removeAvatar(
+    @AuthenticatedUser() user: JwtPayload,
+  ): Promise<ControllerResult<ProfileResponseDto>> {
+    const p = await this.profilesService.removeAvatar(user.sub);
     return mapProfile(p);
   }
 
