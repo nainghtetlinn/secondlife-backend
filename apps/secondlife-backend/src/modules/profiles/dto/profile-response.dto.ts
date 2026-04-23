@@ -10,9 +10,9 @@ export class ProfileResponseDto {
   @ApiProperty()
   fullName!: string;
 
-  @ApiProperty()
-  bio?: string;
+  @ApiProperty({ type: 'string' })
+  bio!: string | null;
 
-  @ApiProperty()
-  avatarUrl?: string;
+  @ApiProperty({ type: 'string' })
+  avatarUrl?: string | null;
 }

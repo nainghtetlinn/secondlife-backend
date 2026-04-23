@@ -17,11 +17,14 @@ export class Profile {
   @Column()
   fullName!: string;
 
-  @Column({ nullable: true })
-  bio?: string;
+  @Column({ type: 'text', nullable: true })
+  bio!: string | null;
 
-  @Column({ nullable: true })
-  avatarUrl?: string;
+  @Column({ type: 'text', nullable: true })
+  avatarUrl!: string | null;
+
+  @Column({ type: 'text', nullable: true })
+  tempAvatarUrl!: string | null;
 
   @OneToOne(() => User, (user) => user.profile)
   @JoinColumn()

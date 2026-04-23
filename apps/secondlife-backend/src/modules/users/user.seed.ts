@@ -1,10 +1,9 @@
 import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import * as bcrypt from 'bcrypt';
 import { Repository } from 'typeorm';
 import { SeedConfig } from '../../config';
 import { User } from './entities/user.entity';
-import { UsersService } from './users.service';
-import * as bcrypt from 'bcrypt';
 import { UserRole } from './entities/user.role';
 
 @Injectable()
@@ -13,9 +12,7 @@ export class UserSeed implements OnApplicationBootstrap {
 
   constructor(
     private readonly seedConfig: SeedConfig,
-    private readonly usersService: UsersService,
-    @InjectRepository(User)
-    private userRepo: Repository<User>,
+    @InjectRepository(User) private userRepo: Repository<User>,
   ) {}
 
   async onApplicationBootstrap() {
@@ -29,12 +26,12 @@ export class UserSeed implements OnApplicationBootstrap {
       role: UserRole.ADMIN,
       profile: {
         fullName: 'Admin',
-        bio: 'This bio generated',
+        bio: 'This bio is generated',
       },
     });
 
     this.logger.log(
-      `Admin created: email="${this.seedConfig.email}", password="${this.seedConfig.password}"`,
+      `Admin account created: email="${this.seedConfig.email}", password="${this.seedConfig.password}"`,
     );
   }
 
