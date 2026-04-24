@@ -16,10 +16,10 @@ export class UserSubscriber implements EntitySubscriberInterface<User> {
     return User
   }
 
-  afterInsert(event: InsertEvent<User>): Promise<any> | void {
+  afterInsert(event: InsertEvent<User>) {
     console.log(
       'AFTER USER INSERTED: ',
-      'Sending welcome email to ' + event.entity.email.split('@')[0] + '...',
+      `Sending welcome email to ${event.entity.email.split('@')[0]}...`,
     )
   }
 }

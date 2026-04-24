@@ -75,8 +75,10 @@ export class CategoriesService {
 
     const category = await this.findById(id)
 
-    category.name = dto.name!
-    category.slug = dto.name!.toLowerCase().replace(/\s+/g, '-')
+    if (dto.name) {
+      category.name = dto.name
+      category.slug = dto.name.toLowerCase().replace(/\s+/g, '-')
+    }
 
     return this.categoryRepo.save(category)
   }
