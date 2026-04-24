@@ -1,5 +1,5 @@
-import { ItemResponseDto } from '../dto/item-response.dto';
-import { Item } from '../entities/item.entity';
+import type { ItemResponseDto } from '../dto/item-response.dto'
+import type { Item } from '../entities/item.entity'
 
 export function mapItem(i: Item): ItemResponseDto {
   return {
@@ -16,5 +16,5 @@ export function mapItem(i: Item): ItemResponseDto {
       fullName: i.seller.fullName,
     },
     createdAt: i.createdAt,
-  };
+  }
 }

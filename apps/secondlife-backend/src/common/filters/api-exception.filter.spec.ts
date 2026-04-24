@@ -1,7 +1,7 @@
-import { ApiExceptionFilter } from './api-exception.filter';
+import { ApiExceptionFilter } from './api-exception.filter'
 
 describe('ApiExceptionFilter', () => {
   it('should be defined', () => {
-    expect(new ApiExceptionFilter()).toBeDefined();
-  });
-});
+    expect(new ApiExceptionFilter()).toBeDefined()
+  })
+})

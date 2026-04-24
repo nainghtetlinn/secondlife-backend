@@ -5,26 +5,29 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
-} from 'typeorm';
-import { Item } from '../../items/entities/item.entity';
+} from 'typeorm'
+import { Item } from '../../items/entities/item.entity'
 
 @Entity()
 export class Category {
   @PrimaryGeneratedColumn('uuid')
-  id!: string;
+  id!: string
 
   @Column({ unique: true })
-  name!: string;
+  name!: string
 
   @Column({ unique: true })
-  slug!: string;
+  slug!: string
 
-  @OneToMany(() => Item, (item) => item.category)
-  items!: Item[];
+  @OneToMany(
+    () => Item,
+    (item) => item.category,
+  )
+  items!: Item[]
 
   @CreateDateColumn()
-  createdAt!: Date;
+  createdAt!: Date
 
   @UpdateDateColumn()
-  updatedAt!: Date;
+  updatedAt!: Date
 }

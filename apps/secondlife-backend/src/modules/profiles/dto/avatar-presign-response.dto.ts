@@ -1,12 +1,12 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger'
 
 export class AvatarPresignResponseDto {
   @ApiProperty()
-  uploadUrl!: string;
+  uploadUrl!: string
 
   @ApiProperty()
-  key!: string;
+  key!: string
 
   @ApiProperty()
-  publicUrl!: string;
+  publicUrl!: string
 }

@@ -1,12 +1,12 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger'
 
 export class CategoryResponseDto {
   @ApiProperty()
-  id!: string;
+  id!: string
 
   @ApiProperty()
-  name!: string;
+  name!: string
 
   @ApiProperty()
-  slug!: string;
+  slug!: string
 }

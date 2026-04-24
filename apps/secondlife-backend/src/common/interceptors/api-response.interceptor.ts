@@ -1,11 +1,11 @@
 import {
-  CallHandler,
-  ExecutionContext,
+  type CallHandler,
+  type ExecutionContext,
   Injectable,
-  NestInterceptor,
-} from '@nestjs/common';
-import { map, Observable } from 'rxjs';
-import { ApiResponse, ControllerResult } from '../types';
+  type NestInterceptor,
+} from '@nestjs/common'
+import { map, type Observable } from 'rxjs'
+import type { ApiResponse, ControllerResult } from '../types'
 
 @Injectable()
 export class ApiResponseInterceptor<T> implements NestInterceptor {
@@ -21,15 +21,15 @@ export class ApiResponseInterceptor<T> implements NestInterceptor {
             message: res.message || 'Success',
             data: res.data,
             meta: res.meta,
-          };
+          }
         }
 
         return {
           success: true,
           message: 'Success',
           data: res,
-        };
+        }
       }),
-    );
+    )
   }
 }

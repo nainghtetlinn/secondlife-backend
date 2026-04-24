@@ -1,4 +1,4 @@
-import { Exclude } from 'class-transformer';
+import { Exclude } from 'class-transformer'
 import {
   Column,
   CreateDateColumn,
@@ -6,37 +6,41 @@ import {
   OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
-} from 'typeorm';
-import { Profile } from '../../profiles/entities/profile.entity';
-import { UserRole } from './user.role';
+} from 'typeorm'
+import { Profile } from '../../profiles/entities/profile.entity'
+import { UserRole } from './user.role'
 
 @Entity()
 export class User {
   @PrimaryGeneratedColumn('uuid')
-  id!: string;
+  id!: string
 
   @Column({
     unique: true,
   })
-  email!: string;
+  email!: string
 
   @Column()
   @Exclude()
-  password!: string;
+  password!: string
 
   @Column({ type: 'enum', enum: UserRole, default: UserRole.USER })
-  role!: UserRole;
+  role!: UserRole
 
-  @OneToOne(() => Profile, (profile) => profile.user, { cascade: true })
-  profile?: Profile;
+  @OneToOne(
+    () => Profile,
+    (profile) => profile.user,
+    { cascade: true },
+  )
+  profile?: Profile
 
   @CreateDateColumn()
-  createdAt!: Date;
+  createdAt!: Date
 
   @UpdateDateColumn()
-  updatedAt!: Date;
+  updatedAt!: Date
 
   constructor(partial: Partial<User>) {
-    Object.assign(this, partial);
+    Object.assign(this, partial)
   }
 }

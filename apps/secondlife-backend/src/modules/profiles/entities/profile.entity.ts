@@ -6,37 +6,40 @@ import {
   OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
-} from 'typeorm';
-import { User } from '../../users/entities/user.entity';
+} from 'typeorm'
+import { User } from '../../users/entities/user.entity'
 
 @Entity()
 export class Profile {
   @PrimaryGeneratedColumn('uuid')
-  id!: string;
+  id!: string
 
   @Column()
-  fullName!: string;
+  fullName!: string
 
   @Column({ type: 'text', nullable: true })
-  bio!: string | null;
+  bio!: string | null
 
   @Column({ type: 'text', nullable: true })
-  avatarUrl!: string | null;
+  avatarUrl!: string | null
 
   @Column({ type: 'text', nullable: true })
-  tempAvatarUrl!: string | null;
+  tempAvatarUrl!: string | null
 
-  @OneToOne(() => User, (user) => user.profile)
+  @OneToOne(
+    () => User,
+    (user) => user.profile,
+  )
   @JoinColumn()
-  user!: User;
+  user!: User
 
   @CreateDateColumn()
-  createdAt!: Date;
+  createdAt!: Date
 
   @UpdateDateColumn()
-  updatedAt!: Date;
+  updatedAt!: Date
 
   constructor(partial: Partial<Profile>) {
-    Object.assign(this, partial);
+    Object.assign(this, partial)
   }
 }

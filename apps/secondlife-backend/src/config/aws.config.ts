@@ -1,25 +1,25 @@
-import { Configuration, Value } from '@itgorillaz/configify';
-import { IsNotEmpty } from 'class-validator';
+import { Configuration, Value } from '@itgorillaz/configify'
+import { IsNotEmpty } from 'class-validator'
 
 @Configuration()
 export class AwsConfig {
   @Value('secondlife-backend.aws.region')
   @IsNotEmpty()
-  region!: string;
+  region!: string
 
   @Value('secondlife-backend.aws.endpoint')
   @IsNotEmpty()
-  endpoint!: string;
+  endpoint!: string
 
   @Value('secondlife-backend.aws.accessKeyId')
   @IsNotEmpty()
-  accessKeyId!: string;
+  accessKeyId!: string
 
   @Value('secondlife-backend.aws.secretAccessKey')
   @IsNotEmpty()
-  secretAccessKey!: string;
+  secretAccessKey!: string
 
   @Value('secondlife-backend.aws.s3.bucketName')
   @IsNotEmpty()
-  s3BucketName!: string;
+  s3BucketName!: string
 }

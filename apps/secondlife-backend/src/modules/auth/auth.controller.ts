@@ -8,18 +8,18 @@ import {
   Post,
   UseGuards,
   UseInterceptors,
-} from '@nestjs/common';
-import { type ControllerResult } from '../../common/types';
-import { User } from '../users/entities/user.entity';
-import { AuthService } from './auth.service';
-import { AuthenticatedUser } from './decorators/authenticated-user.decorator';
-import { Public } from './decorators/public.decorator';
-import { AuthenticatedResponseDto } from './dto/authenticated-response.dto';
-import { LoginRequestDto } from './dto/login-request.dto';
-import { RegisterRequestDto } from './dto/register-request.dto';
-import { LocalGuard } from './guards/local.guard';
-import { type JwtPayload } from './types/jwt-payload.type';
-import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
+} from '@nestjs/common'
+import { ApiOkResponse, ApiOperation } from '@nestjs/swagger'
+import type { ControllerResult } from '../../common/types'
+import { User } from '../users/entities/user.entity'
+import type { AuthService } from './auth.service'
+import { AuthenticatedUser } from './decorators/authenticated-user.decorator'
+import { Public } from './decorators/public.decorator'
+import { AuthenticatedResponseDto } from './dto/authenticated-response.dto'
+import type { LoginRequestDto } from './dto/login-request.dto'
+import type { RegisterRequestDto } from './dto/register-request.dto'
+import { LocalGuard } from './guards/local.guard'
+import type { JwtPayload } from './types/jwt-payload.type'
 
 @Controller('auth')
 @UseInterceptors(ClassSerializerInterceptor)
@@ -36,7 +36,7 @@ export class AuthController {
     @Body() dto: LoginRequestDto,
     @AuthenticatedUser() user: User,
   ): ControllerResult<AuthenticatedResponseDto> {
-    return this.authService.login(user);
+    return this.authService.login(user)
   }
 
   @ApiOkResponse({ type: AuthenticatedResponseDto })
@@ -46,7 +46,7 @@ export class AuthController {
   async register(
     @Body() dto: RegisterRequestDto,
   ): Promise<ControllerResult<AuthenticatedResponseDto>> {
-    return this.authService.register(dto);
+    return this.authService.register(dto)
   }
 
   @ApiOkResponse({ type: AuthenticatedResponseDto })
@@ -57,6 +57,6 @@ export class AuthController {
       id: user.sub,
       email: user.email,
       role: user.role,
-    });
+    })
   }
 }

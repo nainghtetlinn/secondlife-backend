@@ -1,5 +1,5 @@
-import { ProfileResponseDto } from '../dto/profile-response.dto';
-import { Profile } from '../entities/profile.entity';
+import type { ProfileResponseDto } from '../dto/profile-response.dto'
+import type { Profile } from '../entities/profile.entity'
 
 export function mapProfile(p: Profile): ProfileResponseDto {
   return {
@@ -8,5 +8,5 @@ export function mapProfile(p: Profile): ProfileResponseDto {
     fullName: p.fullName,
     bio: p.bio,
     avatarUrl: p.avatarUrl,
-  };
+  }
 }

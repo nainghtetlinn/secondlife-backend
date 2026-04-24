@@ -1,20 +1,20 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { ProfilesController } from './profiles.controller';
-import { ProfilesService } from './profiles.service';
+import { Test, type TestingModule } from '@nestjs/testing'
+import { ProfilesController } from './profiles.controller'
+import { ProfilesService } from './profiles.service'
 
 describe('ProfilesController', () => {
-  let controller: ProfilesController;
+  let controller: ProfilesController
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [ProfilesController],
       providers: [ProfilesService],
-    }).compile();
+    }).compile()
 
-    controller = module.get<ProfilesController>(ProfilesController);
-  });
+    controller = module.get<ProfilesController>(ProfilesController)
+  })
 
   it('should be defined', () => {
-    expect(controller).toBeDefined();
-  });
-});
+    expect(controller).toBeDefined()
+  })
+})

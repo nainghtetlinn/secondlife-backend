@@ -1,1 +1,1 @@
-export * from './is-ends-with.validator';
+export * from './is-ends-with.validator'

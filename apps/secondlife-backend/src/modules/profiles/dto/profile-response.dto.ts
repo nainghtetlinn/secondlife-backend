@@ -1,18 +1,18 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger'
 
 export class ProfileResponseDto {
   @ApiProperty()
-  userId!: string;
+  userId!: string
 
   @ApiProperty()
-  email!: string;
+  email!: string
 
   @ApiProperty()
-  fullName!: string;
+  fullName!: string
 
   @ApiProperty({ type: 'string' })
-  bio!: string | null;
+  bio!: string | null
 
   @ApiProperty({ type: 'string' })
-  avatarUrl?: string | null;
+  avatarUrl?: string | null
 }

@@ -2,20 +2,20 @@ import {
   DeleteObjectCommand,
   PutObjectCommand,
   S3Client,
-} from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { Injectable } from '@nestjs/common';
-import { AwsConfig } from '../../config';
+} from '@aws-sdk/client-s3'
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
+import { Injectable } from '@nestjs/common'
+import type { AwsConfig } from '../../config'
 
 export type PresignedUpload = {
-  uploadUrl: string;
-  key: string;
-  publicUrl: string;
-};
+  uploadUrl: string
+  key: string
+  publicUrl: string
+}
 
 @Injectable()
 export class S3Service {
-  private readonly s3Client: S3Client;
+  private readonly s3Client: S3Client
 
   constructor(private readonly awsConfig: AwsConfig) {
     this.s3Client = new S3Client({
@@ -26,7 +26,7 @@ export class S3Service {
         secretAccessKey: awsConfig.secretAccessKey,
       },
       forcePathStyle: true,
-    });
+    })
   }
 
   async requestPresignedObjectUploadUrl(
@@ -37,39 +37,39 @@ export class S3Service {
       Bucket: this.awsConfig.s3BucketName,
       Key: key,
       ContentType: options.contentType,
-    });
+    })
 
     const uploadUrl = await getSignedUrl(this.s3Client, command, {
       expiresIn: options.expiresInSeconds,
-    });
+    })
 
-    return { uploadUrl, key, publicUrl: uploadUrl.split('?')[0] };
+    return { uploadUrl, key, publicUrl: uploadUrl.split('?')[0] }
   }
 
   async deleteObjectByUrl(url: string) {
     const command = new DeleteObjectCommand({
       Bucket: this.awsConfig.s3BucketName,
       Key: this.extractS3KeyFromUrl(url),
-    });
+    })
 
-    await this.s3Client.send(command);
+    await this.s3Client.send(command)
   }
 
   private extractS3KeyFromUrl(url: string): string {
-    const u = new URL(url);
-    const pathname = decodeURIComponent(u.pathname);
-    const bucketSegment = `/${this.awsConfig.s3BucketName}/`;
+    const u = new URL(url)
+    const pathname = decodeURIComponent(u.pathname)
+    const bucketSegment = `/${this.awsConfig.s3BucketName}/`
 
     if (pathname.startsWith(bucketSegment)) {
-      return pathname.slice(bucketSegment.length);
+      return pathname.slice(bucketSegment.length)
     }
 
     if (
       u.hostname.toLowerCase().startsWith(`${this.awsConfig.s3BucketName}.`)
     ) {
-      return pathname.replace(/^\/+/g, '');
+      return pathname.replace(/^\/+/g, '')
     } else {
-      return '';
+      return ''
     }
   }
 }

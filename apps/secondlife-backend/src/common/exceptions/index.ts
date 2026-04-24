@@ -1,1 +1,1 @@
-export * from './validation-failed.exception';
+export * from './validation-failed.exception'
