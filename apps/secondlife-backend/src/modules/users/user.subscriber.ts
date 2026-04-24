@@ -1,25 +1,25 @@
 import {
-  DataSource,
-  EntitySubscriberInterface,
+  type DataSource,
+  type EntitySubscriberInterface,
   EventSubscriber,
-  InsertEvent,
-} from 'typeorm';
-import { User } from './entities/user.entity';
+  type InsertEvent,
+} from 'typeorm'
+import { User } from './entities/user.entity'
 
 @EventSubscriber()
 export class UserSubscriber implements EntitySubscriberInterface<User> {
   constructor(dataSource: DataSource) {
-    dataSource.subscribers.push(this);
+    dataSource.subscribers.push(this)
   }
 
   listenTo() {
-    return User;
+    return User
   }
 
-  afterInsert(event: InsertEvent<User>): Promise<any> | void {
+  afterInsert(event: InsertEvent<User>) {
     console.log(
       'AFTER USER INSERTED: ',
-      'Sending welcome email to ' + event.entity.email.split('@')[0] + '...',
-    );
+      `Sending welcome email to ${event.entity.email.split('@')[0]}...`,
+    )
   }
 }

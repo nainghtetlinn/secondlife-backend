@@ -2,16 +2,16 @@ import {
   BadRequestException,
   Injectable,
   NotFoundException,
-} from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { AbilityFactory, Action } from '../ability/ability-factory';
-import { JwtPayload } from '../auth/types/jwt-payload.type';
-import { CategoriesService } from '../categories/categories.service';
-import { ProfilesService } from '../profiles/profiles.service';
-import { CreateItemDto } from './dto/create-item.dto';
-import { UpdateItemDto } from './dto/update-item.dto';
-import { Item } from './entities/item.entity';
+} from '@nestjs/common'
+import { InjectRepository } from '@nestjs/typeorm'
+import type { Repository } from 'typeorm'
+import { type AbilityFactory, Action } from '../ability/ability-factory'
+import type { JwtPayload } from '../auth/types/jwt-payload.type'
+import type { CategoriesService } from '../categories/categories.service'
+import type { ProfilesService } from '../profiles/profiles.service'
+import type { CreateItemDto } from './dto/create-item.dto'
+import type { UpdateItemDto } from './dto/update-item.dto'
+import { Item } from './entities/item.entity'
 
 @Injectable()
 export class ItemsService {
@@ -23,16 +23,16 @@ export class ItemsService {
   ) {}
 
   async create(userId: string, dto: CreateItemDto): Promise<Item> {
-    const category = await this.categoryService.findById(dto.categoryId);
-    const profile = await this.profileService.findByUserId(userId);
+    const category = await this.categoryService.findById(dto.categoryId)
+    const profile = await this.profileService.findByUserId(userId)
 
     const item = this.itemRepo.create({
       ...dto,
       seller: profile,
       category,
-    });
+    })
 
-    return this.itemRepo.save(item);
+    return this.itemRepo.save(item)
   }
 
   async update(
@@ -41,24 +41,24 @@ export class ItemsService {
     user: JwtPayload,
   ): Promise<Item> {
     if (Object.keys(dto).length === 0) {
-      throw new BadRequestException('Update body cannot be empty');
+      throw new BadRequestException('Update body cannot be empty')
     }
 
-    const item = await this.findById(id);
+    const item = await this.findById(id)
 
-    this.abilityFactory.checkPermission(user, Action.Update, item);
+    this.abilityFactory.checkPermission(user, Action.Update, item)
 
-    Object.assign(item, dto);
+    Object.assign(item, dto)
 
-    return this.itemRepo.save(item);
+    return this.itemRepo.save(item)
   }
 
   async remove(id: string, user: JwtPayload): Promise<Item> {
-    const item = await this.findById(id);
+    const item = await this.findById(id)
 
-    this.abilityFactory.checkPermission(user, Action.Delete, item);
+    this.abilityFactory.checkPermission(user, Action.Delete, item)
 
-    return this.itemRepo.remove(item);
+    return this.itemRepo.remove(item)
   }
 
   findAll(): Promise<Item[]> {
@@ -81,7 +81,7 @@ export class ItemsService {
           },
         },
       },
-    });
+    })
   }
 
   async findById(id: string): Promise<Item> {
@@ -101,10 +101,10 @@ export class ItemsService {
           },
         },
       },
-    });
+    })
 
-    if (!item) throw new NotFoundException('Item not found');
+    if (!item) throw new NotFoundException('Item not found')
 
-    return item;
+    return item
   }
 }

@@ -1,9 +1,9 @@
-import { Configuration, Value } from '@itgorillaz/configify';
+import { Configuration, Value } from '@itgorillaz/configify'
 
 @Configuration()
 export class AppConfig {
   @Value('NODE_ENV', {
     default: 'development',
   })
-  env!: 'development' | 'production';
+  env!: 'development' | 'production'
 }

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger'
 
 export class AuthenticatedResponseDto {
   @ApiProperty({
@@ -9,11 +9,11 @@ export class AuthenticatedResponseDto {
     },
   })
   user!: {
-    id: string;
-    email: string;
-    role: string;
-  };
+    id: string
+    email: string
+    role: string
+  }
 
   @ApiProperty()
-  token!: string;
+  token!: string
 }

@@ -1,29 +1,29 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger'
 
 export class ItemResponseDto {
   @ApiProperty()
-  id!: string;
+  id!: string
 
   @ApiProperty()
-  title!: string;
+  title!: string
 
   @ApiProperty()
-  description!: string;
+  description!: string
 
   @ApiProperty()
-  price!: number;
+  price!: number
 
   @ApiProperty()
-  city!: string;
+  city!: string
 
   @ApiProperty()
-  status!: 'ACTIVE' | 'SOLD' | 'HIDDEN';
+  status!: 'ACTIVE' | 'SOLD' | 'HIDDEN'
 
   @ApiProperty()
-  condition!: number;
+  condition!: number
 
   @ApiProperty()
-  category!: string;
+  category!: string
 
   @ApiProperty({
     example: {
@@ -32,10 +32,10 @@ export class ItemResponseDto {
     },
   })
   seller!: {
-    id: string;
-    fullName: string;
-  };
+    id: string
+    fullName: string
+  }
 
   @ApiProperty()
-  createdAt!: Date;
+  createdAt!: Date
 }

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger'
 import {
   IsNotEmpty,
   IsNumber,
@@ -6,36 +6,36 @@ import {
   IsUUID,
   Max,
   Min,
-} from 'class-validator';
+} from 'class-validator'
 
 export class CreateItemDto {
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
-  title!: string;
+  title!: string
 
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
-  description!: string;
+  description!: string
 
   @ApiProperty()
   @IsNumber()
   @Min(0)
-  price!: number;
+  price!: number
 
   @ApiProperty()
   @IsString()
   @IsNotEmpty()
-  city!: string;
+  city!: string
 
   @ApiProperty()
   @IsNumber()
   @Min(0)
   @Max(100)
-  condition!: number;
+  condition!: number
 
   @ApiProperty()
   @IsUUID()
-  categoryId!: string;
+  categoryId!: string
 }

@@ -6,17 +6,17 @@ import {
   Param,
   Patch,
   Post,
-} from '@nestjs/common';
-import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
-import { type ControllerResult } from '../../common/types';
-import { AuthenticatedUser } from '../auth/decorators/authenticated-user.decorator';
-import { type JwtPayload } from '../auth/types/jwt-payload.type';
-import { AvatarPresignRequestDto } from './dto/avatar-presign-request.dto';
-import { AvatarPresignResponseDto } from './dto/avatar-presign-response.dto';
-import { ProfileResponseDto } from './dto/profile-response.dto';
-import { UpdateProfileDto } from './dto/update-profile.dto';
-import { ProfilesService } from './profiles.service';
-import { mapProfile } from './utils/map-profile';
+} from '@nestjs/common'
+import { ApiOkResponse, ApiOperation } from '@nestjs/swagger'
+import type { ControllerResult } from '../../common/types'
+import { AuthenticatedUser } from '../auth/decorators/authenticated-user.decorator'
+import type { JwtPayload } from '../auth/types/jwt-payload.type'
+import type { AvatarPresignRequestDto } from './dto/avatar-presign-request.dto'
+import { AvatarPresignResponseDto } from './dto/avatar-presign-response.dto'
+import { ProfileResponseDto } from './dto/profile-response.dto'
+import type { UpdateProfileDto } from './dto/update-profile.dto'
+import type { ProfilesService } from './profiles.service'
+import { mapProfile } from './utils/map-profile'
 
 @Controller('profiles')
 export class ProfilesController {
@@ -29,7 +29,7 @@ export class ProfilesController {
     @AuthenticatedUser() user: JwtPayload,
     @Body() dto: AvatarPresignRequestDto,
   ): Promise<ControllerResult<AvatarPresignResponseDto>> {
-    return this.profilesService.presignAvatarUpload(user.sub, dto);
+    return this.profilesService.presignAvatarUpload(user.sub, dto)
   }
 
   @ApiOkResponse({ type: ProfileResponseDto })
@@ -38,8 +38,8 @@ export class ProfilesController {
   async confirmAvatarUpload(
     @AuthenticatedUser() user: JwtPayload,
   ): Promise<ControllerResult<ProfileResponseDto>> {
-    const p = await this.profilesService.confirmAvatarUpload(user.sub);
-    return mapProfile(p);
+    const p = await this.profilesService.confirmAvatarUpload(user.sub)
+    return mapProfile(p)
   }
 
   @ApiOkResponse({ type: ProfileResponseDto })
@@ -48,8 +48,8 @@ export class ProfilesController {
   async removeAvatar(
     @AuthenticatedUser() user: JwtPayload,
   ): Promise<ControllerResult<ProfileResponseDto>> {
-    const p = await this.profilesService.removeAvatar(user.sub);
-    return mapProfile(p);
+    const p = await this.profilesService.removeAvatar(user.sub)
+    return mapProfile(p)
   }
 
   @ApiOkResponse({ type: ProfileResponseDto })
@@ -58,8 +58,8 @@ export class ProfilesController {
   async me(
     @AuthenticatedUser() user: JwtPayload,
   ): Promise<ControllerResult<ProfileResponseDto>> {
-    const p = await this.profilesService.findByUserId(user.sub);
-    return mapProfile(p);
+    const p = await this.profilesService.findByUserId(user.sub)
+    return mapProfile(p)
   }
 
   @ApiOkResponse({ type: ProfileResponseDto })
@@ -69,8 +69,8 @@ export class ProfilesController {
     @AuthenticatedUser() user: JwtPayload,
     @Body() dto: UpdateProfileDto,
   ): Promise<ControllerResult<ProfileResponseDto>> {
-    const p = await this.profilesService.update(user.sub, dto);
-    return mapProfile(p);
+    const p = await this.profilesService.update(user.sub, dto)
+    return mapProfile(p)
   }
 
   @ApiOkResponse({ type: ProfileResponseDto })
@@ -79,7 +79,7 @@ export class ProfilesController {
   async getProfile(
     @Param('userId') userId: string,
   ): Promise<ControllerResult<ProfileResponseDto>> {
-    const p = await this.profilesService.findByUserId(userId);
-    return mapProfile(p);
+    const p = await this.profilesService.findByUserId(userId)
+    return mapProfile(p)
   }
 }

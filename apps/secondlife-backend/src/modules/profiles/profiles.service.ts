@@ -2,14 +2,14 @@ import {
   BadRequestException,
   Injectable,
   NotFoundException,
-} from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { v4 as uuid } from 'uuid';
-import { S3Service } from '../aws/s3.service';
-import { AvatarPresignRequestDto } from './dto/avatar-presign-request.dto';
-import { UpdateProfileDto } from './dto/update-profile.dto';
-import { Profile } from './entities/profile.entity';
+} from '@nestjs/common'
+import { InjectRepository } from '@nestjs/typeorm'
+import type { Repository } from 'typeorm'
+import { v4 as uuid } from 'uuid'
+import type { S3Service } from '../aws/s3.service'
+import type { AvatarPresignRequestDto } from './dto/avatar-presign-request.dto'
+import type { UpdateProfileDto } from './dto/update-profile.dto'
+import { Profile } from './entities/profile.entity'
 
 @Injectable()
 export class ProfilesService {
@@ -30,76 +30,76 @@ export class ProfilesService {
           email: true,
         },
       },
-    });
+    })
 
-    if (!profile) throw new NotFoundException('Profile not found');
+    if (!profile) throw new NotFoundException('Profile not found')
 
-    return profile;
+    return profile
   }
 
   async update(userId: string, dto: UpdateProfileDto): Promise<Profile> {
     if (Object.keys(dto).length === 0) {
-      throw new BadRequestException('Update body cannot be empty');
+      throw new BadRequestException('Update body cannot be empty')
     }
 
-    const profile = await this.findByUserId(userId);
+    const profile = await this.findByUserId(userId)
 
-    Object.assign(profile, dto);
+    Object.assign(profile, dto)
 
-    return this.profileRepo.save(profile);
+    return this.profileRepo.save(profile)
   }
 
   async presignAvatarUpload(
     userId: string,
     dto: AvatarPresignRequestDto,
   ): Promise<{ uploadUrl: string; key: string; publicUrl: string }> {
-    const extension = dto.fileName.split('.').pop()?.toLowerCase();
+    const extension = dto.fileName.split('.').pop()?.toLowerCase()
 
     if (!extension || !['jpg', 'jpeg', 'png'].includes(extension)) {
       throw new BadRequestException(
         'Invalid file name or unsupported file extension',
-      );
+      )
     }
 
-    const profile = await this.findByUserId(userId);
+    const profile = await this.findByUserId(userId)
 
-    const key = `avatars/${userId}_${uuid()}.${extension}`;
+    const key = `avatars/${userId}_${uuid()}.${extension}`
 
     const result = await this.s3Service.requestPresignedObjectUploadUrl(key, {
       contentType: dto.contentType,
       expiresInSeconds: 60,
-    });
+    })
 
-    profile.tempAvatarUrl = result.publicUrl;
-    await this.profileRepo.save(profile);
+    profile.tempAvatarUrl = result.publicUrl
+    await this.profileRepo.save(profile)
 
-    return result;
+    return result
   }
 
   async confirmAvatarUpload(userId: string): Promise<Profile> {
-    const profile = await this.findByUserId(userId);
+    const profile = await this.findByUserId(userId)
 
     if (!profile.tempAvatarUrl) {
-      throw new BadRequestException('No pending avatar upload found');
+      throw new BadRequestException('No pending avatar upload found')
     }
 
     // Move temp URL to avatarUrl
-    profile.avatarUrl = profile.tempAvatarUrl;
-    profile.tempAvatarUrl = null;
+    profile.avatarUrl = profile.tempAvatarUrl
+    profile.tempAvatarUrl = null
 
-    return this.profileRepo.save(profile);
+    return this.profileRepo.save(profile)
   }
 
   async removeAvatar(userId: string): Promise<Profile> {
-    const profile = await this.findByUserId(userId);
+    const profile = await this.findByUserId(userId)
 
     if (!profile.avatarUrl) {
-      throw new NotFoundException('No avatar to remove');
+      throw new NotFoundException('No avatar to remove')
     }
 
-    await this.s3Service.deleteObjectByUrl(profile.avatarUrl);
+    await this.s3Service.deleteObjectByUrl(profile.avatarUrl)
 
-    profile.avatarUrl = null;
-    return this.profileRepo.save(profile);
+    profile.avatarUrl = null
+    return this.profileRepo.save(profile)
   }
 }

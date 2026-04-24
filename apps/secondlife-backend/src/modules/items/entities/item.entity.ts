@@ -6,44 +6,44 @@ import {
   ManyToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
-} from 'typeorm';
-import { Category } from '../../categories/entities/category.entity';
-import { Profile } from '../../profiles/entities/profile.entity';
+} from 'typeorm'
+import { Category } from '../../categories/entities/category.entity'
+import { Profile } from '../../profiles/entities/profile.entity'
 
 @Entity()
 export class Item {
   @PrimaryGeneratedColumn('uuid')
-  id!: string;
+  id!: string
 
   @Column()
-  title!: string;
+  title!: string
 
   @Column('text')
-  description!: string;
+  description!: string
 
   @Column('decimal', { precision: 12, scale: 2 })
-  price!: number;
+  price!: number
 
   @Column()
-  city!: string;
+  city!: string
 
   @Column({ default: 'ACTIVE' })
-  status!: 'ACTIVE' | 'SOLD' | 'HIDDEN';
+  status!: 'ACTIVE' | 'SOLD' | 'HIDDEN'
 
   @Column('int')
-  condition!: number;
+  condition!: number
 
   @ManyToOne(() => Profile)
   @JoinColumn()
-  seller!: Profile;
+  seller!: Profile
 
   @ManyToOne(() => Category)
   @JoinColumn()
-  category!: Category;
+  category!: Category
 
   @CreateDateColumn()
-  createdAt!: Date;
+  createdAt!: Date
 
   @UpdateDateColumn()
-  updatedAt!: Date;
+  updatedAt!: Date
 }
