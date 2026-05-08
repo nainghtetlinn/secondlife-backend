@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { PassportStrategy } from '@nestjs/passport'
-import type { JwtConfig } from 'apps/secondlife-backend/src/config'
+import { JwtConfig } from 'apps/secondlife-backend/src/config'
 import { ExtractJwt, Strategy } from 'passport-jwt'
 import type { JwtPayload } from '../types/jwt-payload.type'
 

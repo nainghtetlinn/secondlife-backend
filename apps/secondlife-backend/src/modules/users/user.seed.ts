@@ -2,7 +2,7 @@ import { Injectable, Logger, type OnApplicationBootstrap } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import * as bcrypt from 'bcrypt'
 import type { Repository } from 'typeorm'
-import type { SeedConfig } from '../../config'
+import { SeedConfig } from '../../config'
 import { User } from './entities/user.entity'
 import { UserRole } from './entities/user.role'
 

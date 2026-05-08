@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import type { Repository } from 'typeorm'
-import { type AbilityFactory, Action } from '../ability/ability-factory'
+import { AbilityFactory, Action } from '../ability/ability-factory'
 import type { JwtPayload } from '../auth/types/jwt-payload.type'
 import type { CreateCategoryDto } from './dto/create-category.dto'
 import type { UpdateCategoryDto } from './dto/update-category.dto'

@@ -6,7 +6,7 @@ import { validate } from 'class-validator'
 import type { Request } from 'express'
 import { Strategy } from 'passport-local'
 import type { User } from '../../users/entities/user.entity'
-import type { AuthService } from '../auth.service'
+import { AuthService } from '../auth.service'
 import { LoginRequestDto } from '../dto/login-request.dto'
 
 @Injectable()

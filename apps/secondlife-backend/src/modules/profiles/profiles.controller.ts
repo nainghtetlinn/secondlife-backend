@@ -15,7 +15,7 @@ import type { AvatarPresignRequestDto } from './dto/avatar-presign-request.dto'
 import { AvatarPresignResponseDto } from './dto/avatar-presign-response.dto'
 import { ProfileResponseDto } from './dto/profile-response.dto'
 import type { UpdateProfileDto } from './dto/update-profile.dto'
-import type { ProfilesService } from './profiles.service'
+import { ProfilesService } from './profiles.service'
 import { mapProfile } from './utils/map-profile'
 
 @Controller('profiles')

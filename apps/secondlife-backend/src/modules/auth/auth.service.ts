@@ -3,10 +3,10 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common'
-import type { JwtService } from '@nestjs/jwt'
+import { JwtService } from '@nestjs/jwt'
 import * as bcrypt from 'bcrypt'
 import type { User } from '../users/entities/user.entity'
-import type { UsersService } from '../users/users.service'
+import { UsersService } from '../users/users.service'
 import type { AuthenticatedResponseDto } from './dto/authenticated-response.dto'
 import type { RegisterRequestDto } from './dto/register-request.dto'
 import type { JwtPayload } from './types/jwt-payload.type'

@@ -6,7 +6,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm'
 import type { Repository } from 'typeorm'
 import { v4 as uuid } from 'uuid'
-import type { S3Service } from '../aws/s3.service'
+import { S3Service } from '../aws/s3.service'
 import type { AvatarPresignRequestDto } from './dto/avatar-presign-request.dto'
 import type { UpdateProfileDto } from './dto/update-profile.dto'
 import { Profile } from './entities/profile.entity'

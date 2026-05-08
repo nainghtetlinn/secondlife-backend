@@ -1,5 +1,5 @@
 import {
-  type DataSource,
+  DataSource,
   type EntitySubscriberInterface,
   EventSubscriber,
   type InsertEvent,

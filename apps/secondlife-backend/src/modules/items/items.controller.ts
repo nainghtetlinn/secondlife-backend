@@ -14,7 +14,7 @@ import type { JwtPayload } from '../auth/types/jwt-payload.type'
 import type { CreateItemDto } from './dto/create-item.dto'
 import { ItemResponseDto } from './dto/item-response.dto'
 import type { UpdateItemDto } from './dto/update-item.dto'
-import type { ItemsService } from './items.service'
+import { ItemsService } from './items.service'
 import { mapItem } from './utils/map-item'
 
 @Controller('items')

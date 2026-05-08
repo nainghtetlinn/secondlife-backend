@@ -12,7 +12,7 @@ import {
 import { ApiOkResponse, ApiOperation } from '@nestjs/swagger'
 import type { ControllerResult } from '../../common/types'
 import { User } from '../users/entities/user.entity'
-import type { AuthService } from './auth.service'
+import { AuthService } from './auth.service'
 import { AuthenticatedUser } from './decorators/authenticated-user.decorator'
 import { Public } from './decorators/public.decorator'
 import { AuthenticatedResponseDto } from './dto/authenticated-response.dto'

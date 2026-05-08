@@ -5,7 +5,7 @@ import {
 } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { Injectable } from '@nestjs/common'
-import type { AwsConfig } from '../../config'
+import { AwsConfig } from '../../config'
 
 export type PresignedUpload = {
   uploadUrl: string
