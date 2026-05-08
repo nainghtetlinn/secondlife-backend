@@ -13,8 +13,8 @@ import { AuthenticatedUser } from '../auth/decorators/authenticated-user.decorat
 import type { JwtPayload } from '../auth/types/jwt-payload.type'
 import { CategoriesService } from './categories.service'
 import { CategoryResponseDto } from './dto/category-response.dto'
-import type { CreateCategoryDto } from './dto/create-category.dto'
-import type { UpdateCategoryDto } from './dto/update-category.dto'
+import { CreateCategoryDto } from './dto/create-category.dto'
+import { UpdateCategoryDto } from './dto/update-category.dto'
 import { mapCategory } from './utils/map-category'
 
 @Controller('categories')
