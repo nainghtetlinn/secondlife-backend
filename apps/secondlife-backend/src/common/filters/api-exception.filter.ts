@@ -28,6 +28,8 @@ export class ApiExceptionFilter implements ExceptionFilter {
       }
     }
 
+    console.log(exception)
+
     const apiResponse: ApiResponse<undefined> = {
       success: false,
       message,
